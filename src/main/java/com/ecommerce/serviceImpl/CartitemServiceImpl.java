@@ -1,6 +1,7 @@
 package com.ecommerce.serviceImpl;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
 
 import com.ecommerce.entity.CartItem;
 import com.ecommerce.entity.Product;
@@ -8,6 +9,7 @@ import com.ecommerce.repository.CartItemRepository;
 import com.ecommerce.repository.ProductRepository;
 import com.ecommerce.service.CartitemService;
 
+@Service
 public class CartitemServiceImpl implements CartitemService {
 	
 	@Autowired

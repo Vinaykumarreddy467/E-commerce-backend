@@ -1,5 +1,7 @@
 package com.ecommerce.service;
 
+import com.ecommerce.entity.Cart;
+
 public interface CartService {
 
     void addToCart(Long userId, Long productId, int quantity);
@@ -9,4 +11,7 @@ public interface CartService {
     void updateCartItem(Long userId, Long productId, int quantity);
 
     void clearCart(Long userId);
+
+    // Added: retrieve cart for a user
+    Cart getCartByUserId(Long userId);
 }

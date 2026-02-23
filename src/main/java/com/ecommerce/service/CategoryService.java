@@ -1,8 +1,15 @@
 package com.ecommerce.service;
 
-public interface CategoryService {
-	public void addCategory(String name);
-	public void updateCategory(Long id, String name);
-	public void deleteCategory(Long id);
+import com.ecommerce.entity.Category;
+import java.util.List;
 
+public interface CategoryService {
+
+    void addCategory(String name);
+
+    void updateCategory(Long id, String name);
+
+    void deleteCategory(Long id);
+
+    List<Category> getAllCategories();
 }

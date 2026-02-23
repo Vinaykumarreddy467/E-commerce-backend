@@ -1,9 +1,10 @@
 package com.ecommerce.service;
 
-import org.springframework.stereotype.Service;
 import com.ecommerce.entity.User;
 
-@Service
+import jakarta.annotation.Nullable;
+
+
 public interface UserService {
 
 	User registerUser(User user);
@@ -12,6 +13,8 @@ public interface UserService {
 	User findUserByEmail(String email);
 	User updateUser(User user);
 	void deleteUser(Long userId);
+	@Nullable
+	User findUserById(Long id);
 	
 
 }

@@ -7,6 +7,8 @@ import com.ecommerce.entity.Category;
 import com.ecommerce.repository.CategoryRepository;
 import com.ecommerce.service.CategoryService;
 
+import java.util.List;
+
 @Service
 @Transactional
 public class CategoryServiceImpl implements CategoryService {
@@ -19,23 +21,18 @@ public class CategoryServiceImpl implements CategoryService {
 
     @Override
     public void addCategory(String name) {
-
-        // Optional: prevent duplicate category
-    	if (categoryRepository.findByNameIgnoreCase(name).isPresent()) {
-    	    throw new RuntimeException("Category already exists");
-    	}
-    	
-    	Category category = new Category();
-    	category.setName(name);
-    	categoryRepository.save(category);
+        if (categoryRepository.findByNameIgnoreCase(name).isPresent()) {
+            throw new RuntimeException("Category already exists: " + name);
+        }
+        Category category = new Category();
+        category.setName(name);
+        categoryRepository.save(category);
     }
 
     @Override
     public void updateCategory(Long id, String name) {
-
         Category category = categoryRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Category not found"));
-
+            .orElseThrow(() -> new RuntimeException("Category not found with id: " + id));
         category.setName(name);
         categoryRepository.save(category);
     }
@@ -43,8 +40,12 @@ public class CategoryServiceImpl implements CategoryService {
     @Override
     public void deleteCategory(Long id) {
         Category category = categoryRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Category not found"));
-        
+            .orElseThrow(() -> new RuntimeException("Category not found with id: " + id));
         categoryRepository.delete(category);
+    }
+
+    @Override
+    public List<Category> getAllCategories() {
+        return categoryRepository.findAll();
     }
 }
